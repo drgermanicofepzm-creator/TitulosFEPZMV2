@@ -11,10 +11,7 @@
     limpiar: document.getElementById("limpiar"),
     carrera: document.getElementById("filtro-carrera"),
     avisoCarrera: document.getElementById("aviso-carrera"),
-    grupo: document.getElementById("filtro-grupo"),
-    dia: document.getElementById("filtro-dia"),
     estado: document.getElementById("estado"),
-    ayuda: document.getElementById("ayuda-inicial"),
     lista: document.getElementById("lista"),
     verMas: document.getElementById("ver-mas"),
     sinResultados: document.getElementById("sin-resultados"),
@@ -94,7 +91,6 @@
         maestroN: maestroN,
         palabras: (materiaN + " " + maestroN).split(" "),
         texto: " " + materiaN + " " + maestroN + " ",
-        dias: g.sesiones.map(function (s) { return s[0]; }),
         bloques: horarioCompacto(g.sesiones),
         llaveDup: llaveDup
       };
@@ -116,32 +112,10 @@
       " · actualizados el " + (datos.fecha || "—");
   }
 
-  // Opciones del filtro de grupo: solo los grupos de la carrera elegida
-  function opcionesGrupo() {
-    var carrera = el.carrera.value;
-    var anterior = el.grupo.value;
-    var grupos = {};
-    registros.forEach(function (r) {
-      if (!carrera || carreras[carrera].grupos[r.g.grupo]) grupos[r.g.grupo] = true;
-    });
-    while (el.grupo.options.length > 1) el.grupo.remove(1);
-    Object.keys(grupos)
-      .sort(function (a, b) { return (parseFloat(a) - parseFloat(b)) || a.localeCompare(b); })
-      .forEach(function (n) {
-        var o = document.createElement("option");
-        o.value = n; o.textContent = "Grupo " + n;
-        el.grupo.appendChild(o);
-      });
-    el.grupo.value = grupos[anterior] ? anterior : "";
-  }
-
   function cambioCarrera() {
     var hay = !!el.carrera.value;
     el.busqueda.disabled = !hay;
-    el.grupo.disabled = !hay;
-    el.dia.disabled = !hay;
     el.avisoCarrera.hidden = hay;
-    opcionesGrupo();
     try { sessionStorage.setItem("carrera", el.carrera.value); } catch (e) { /* sin almacenamiento */ }
     buscar();
   }
@@ -183,9 +157,7 @@
   function buscar() {
     var consulta = normalizar(el.busqueda.value);
     var carrera = el.carrera.value;
-    var grupo = el.grupo.value;
-    var dia = el.dia.value;
-    var hayFiltro = carrera && (consulta || grupo || dia);
+    var hayFiltro = carrera && consulta;
 
     el.limpiar.hidden = !el.busqueda.value || !carrera;
     actualizarURL(el.busqueda.value, carrera);
@@ -193,20 +165,17 @@
     if (!hayFiltro) {
       resultados = [];
       el.lista.innerHTML = "";
-      el.ayuda.hidden = false;
       el.sinResultados.hidden = true;
       el.verMas.hidden = true;
       el.estado.textContent = "";
       return;
     }
 
-    var palabras = consulta ? consulta.split(" ") : [];
+    var palabras = consulta.split(" ");
     resultados = [];
     registros.forEach(function (r) {
       if (!carreras[carrera].grupos[r.g.grupo]) return;
-      if (grupo && r.g.grupo !== grupo) return;
-      if (dia && r.dias.indexOf(dia) === -1) return;
-      var puntos = palabras.length ? puntuar(r, consulta, palabras) : 1;
+      var puntos = puntuar(r, consulta, palabras);
       if (puntos) resultados.push({ r: r, puntos: puntos });
     });
     resultados.sort(function (a, b) {
@@ -216,7 +185,6 @@
         a.r.g.maestro.localeCompare(b.r.g.maestro, "es");
     });
 
-    el.ayuda.hidden = true;
     el.lista.innerHTML = "";
     mostrados = 0;
 
@@ -516,8 +484,6 @@
     cargarAlumno();
     el.carrera.addEventListener("change", cambioCarrera);
     el.busqueda.addEventListener("input", buscar);
-    el.grupo.addEventListener("change", buscar);
-    el.dia.addEventListener("change", buscar);
     el.verMas.addEventListener("click", mostrarMas);
     el.limpiar.addEventListener("click", function () {
       el.busqueda.value = "";
@@ -550,7 +516,6 @@
     })
     .then(iniciar)
     .catch(function (err) {
-      el.ayuda.hidden = true;
       el.errorCarga.hidden = false;
       el.errorCarga.textContent = window.location.protocol === "file:"
         ? "No se pudieron cargar los datos porque la página se abrió con doble clic. " +

@@ -408,3 +408,12 @@ img.logo {
 @media (min-width: 720px) {
   img.logo { width: 104px; padding: 7px; }
 }
+
+/* ---------- Instrucciones y fechas arriba; tarjetas debajo del buscador ---------- */
+.intro { display: grid; gap: .85rem; margin-bottom: .85rem; }
+.intro .ayuda-inicial h2 { margin: 0 0 .4rem; font-size: 1.1rem; color: var(--azul); }
+.intro .fechas { position: static; }
+.resultados { margin-top: 1rem; }
+@media (min-width: 820px) {
+  .intro { grid-template-columns: 1fr 340px; align-items: start; }
+}

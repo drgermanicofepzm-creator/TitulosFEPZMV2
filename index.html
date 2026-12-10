@@ -29,6 +29,31 @@
   </header>
 
   <main class="contenido">
+    <div class="intro">
+      <section id="ayuda-inicial" class="ayuda-inicial" aria-labelledby="titulo-ayuda">
+        <h2 id="titulo-ayuda">¿Cómo inscribirte?</h2>
+        <ol>
+          <li>Escribe tus datos y elige tu carrera.</li>
+          <li>Busca tu materia (o a tu profesor) y elige la tarjeta con <strong>tu profesor y tu horario</strong>.</li>
+          <li>Pulsa <strong>Inscribirme a esta materia</strong>: el formulario se abre con tus datos y los de la materia ya escritos. Revísalos y envíalo.</li>
+          <li>Si tienes más de un examen, repite el paso 3 con cada materia.</li>
+        </ol>
+      </section>
+
+      <aside class="fechas" aria-labelledby="titulo-fechas">
+        <h2 id="titulo-fechas" class="fechas__titulo">Fechas clave</h2>
+        <dl class="fechas__lista">
+          <div><dt>Pago</dt><dd>14 al 16 de diciembre</dd></div>
+          <div><dt>Inscripción</dt><dd>14 al 17 de diciembre<br><span class="fechas__nota">Cierra el 17 a las 12:00&nbsp;h</span></dd></div>
+          <div><dt>Exámenes</dt><dd>17 y 18 de diciembre</dd></div>
+        </dl>
+        <ul class="avisos">
+          <li><strong>Llena un formulario por cada examen.</strong></li>
+          <li>Antes de pagar revisa tu Kárdex: si tu calificación es <strong>ER</strong>, <strong>RM</strong> o <strong>LR</strong> no puedes presentar.</li>
+        </ul>
+      </aside>
+    </div>
+
     <section class="panel" id="panel-datos" aria-labelledby="titulo-datos">
       <h2 id="titulo-datos" class="panel__titulo"><span class="paso" aria-hidden="true">1</span> Tus datos</h2>
 
@@ -83,67 +108,21 @@
         </div>
         <p id="ayuda-busqueda" class="buscador__ayuda">Sin importar acentos ni mayúsculas. Puedes escribir varias palabras.</p>
 
-        <div class="filtros">
-          <div class="filtro">
-            <label for="filtro-grupo">Grupo</label>
-            <select id="filtro-grupo" disabled>
-              <option value="">Todos</option>
-            </select>
-          </div>
-          <div class="filtro">
-            <label for="filtro-dia">Día de clase</label>
-            <select id="filtro-dia" disabled>
-              <option value="">Todos</option>
-              <option value="L">Lunes</option>
-              <option value="M">Martes</option>
-              <option value="Mi">Miércoles</option>
-              <option value="J">Jueves</option>
-              <option value="V">Viernes</option>
-              <option value="S">Sábado</option>
-            </select>
-          </div>
-        </div>
       </form>
     </section>
 
-    <div class="disposicion">
-      <section class="resultados" aria-labelledby="titulo-resultados">
-        <h2 id="titulo-resultados" class="solo-lector">Resultados</h2>
-        <p id="estado" class="resultados__estado" role="status" aria-live="polite"></p>
+    <section class="resultados" aria-labelledby="titulo-resultados">
+      <h2 id="titulo-resultados" class="solo-lector">Resultados</h2>
+      <p id="estado" class="resultados__estado" role="status" aria-live="polite"></p>
+      <div id="lista" class="lista"></div>
+      <button type="button" id="ver-mas" class="boton boton--secundario ver-mas" hidden>Ver más resultados</button>
 
-        <div id="ayuda-inicial" class="ayuda-inicial">
-          <h3>¿Cómo usar esta página?</h3>
-          <ol>
-            <li>Escribe tus datos y elige tu carrera.</li>
-            <li>Busca tu materia (o a tu profesor) y elige la tarjeta con <strong>tu profesor y tu horario</strong>.</li>
-            <li>Pulsa <strong>Inscribirme a esta materia</strong>: el formulario se abre con tus datos y los de la materia ya escritos. Revísalos y envíalo.</li>
-            <li>Si tienes más de un examen, repite el paso 3 con cada materia.</li>
-          </ol>
-        </div>
-
-        <div id="lista" class="lista"></div>
-        <button type="button" id="ver-mas" class="boton boton--secundario ver-mas" hidden>Ver más resultados</button>
-
-        <div id="sin-resultados" class="sin-resultados" hidden>
-          <p><strong>No encontramos esa materia.</strong> Revisa la ortografía o escribe a
-            <a href="mailto:secretaria.escolar@uzm.uaslp.mx">secretaria.escolar@uzm.uaslp.mx</a></p>
-        </div>
-        <p id="error-carga" class="sin-resultados" hidden></p>
-      </section>
-
-      <aside class="fechas" aria-labelledby="titulo-fechas">
-        <h2 id="titulo-fechas" class="fechas__titulo">Fechas clave</h2>
-        <dl class="fechas__lista">
-          <div><dt>Pago</dt><dd>14 al 16 de diciembre</dd></div>
-          <div><dt>Inscripción</dt><dd>14 al 17 de diciembre<br><span class="fechas__nota">Cierra el 17 a las 12:00&nbsp;h</span></dd></div>
-          <div><dt>Exámenes</dt><dd>17 y 18 de diciembre</dd></div>
-        </dl>
-        <ul class="avisos">
-          <li><strong>Llena un formulario por cada examen.</strong></li>
-          <li>Antes de pagar revisa tu Kárdex: si tu calificación es <strong>ER</strong>, <strong>RM</strong> o <strong>LR</strong> no puedes presentar.</li>
-        </ul>
-      </aside>
-    </div>
+      <div id="sin-resultados" class="sin-resultados" hidden>
+        <p><strong>No encontramos esa materia.</strong> Revisa la ortografía o escribe a
+          <a href="mailto:secretaria.escolar@uzm.uaslp.mx">secretaria.escolar@uzm.uaslp.mx</a></p>
+      </div>
+      <p id="error-carga" class="sin-resultados" hidden></p>
+    </section>
   </main>
 
   <footer class="pie">
