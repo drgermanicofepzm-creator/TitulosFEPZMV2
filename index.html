@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta de grupos · Exámenes a Título de Suficiencia · FEPZM</title>
+  <meta name="description" content="Busca tu materia, profesor y grupo para inscribirte a los exámenes a Título de Suficiencia de la Facultad de Estudios Profesionales Zona Media.">
+  <meta name="theme-color" content="#003b71">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#buscador">Ir al buscador</a>
+
+  <header class="encabezado">
+    <div class="encabezado__interior">
+      <!--
+        ESPACIO PARA EL LOGOTIPO
+        Para poner tu logotipo, copia la imagen a esta carpeta (por ejemplo logo.png)
+        y reemplaza el <div class="logo">…</div> de abajo por:
+        <img class="logo" src="logo.png" alt="Logotipo de la Facultad">
+      -->
+      <img class="logo" src="logo.png" width="449" height="425" alt="Facultad de Estudios Profesionales Zona Media, UASLP">
+      <div>
+        <p class="encabezado__facultad">Facultad de Estudios Profesionales Zona Media · UASLP</p>
+        <h1 class="encabezado__titulo">Exámenes a Título de Suficiencia</h1>
+        <p class="encabezado__ciclo" id="ciclo-encabezado">Consulta tu materia, profesor y grupo</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <section class="panel" id="panel-datos" aria-labelledby="titulo-datos">
+      <h2 id="titulo-datos" class="panel__titulo"><span class="paso" aria-hidden="true">1</span> Tus datos</h2>
+
+      <div id="datos-resumen" class="datos-resumen" hidden>
+        <p><span class="solo-lector">Datos guardados: </span><strong id="resumen-nombre"></strong><br>
+          <span class="datos-resumen__clave">Clave única: <span id="resumen-clave"></span></span></p>
+        <button type="button" id="cambiar-datos" class="boton-enlace">Cambiar mis datos</button>
+      </div>
+
+      <form id="form-datos" class="form-datos" novalidate>
+        <p class="panel__ayuda">Se usan para llenar el formulario de inscripción por ti. Escríbelos como aparecen en tu credencial.</p>
+        <div class="campos-datos">
+          <div class="entrada">
+            <label for="dato-nombre">Nombre(s)</label>
+            <input id="dato-nombre" name="nombre" type="text" autocomplete="given-name" autocapitalize="words" required>
+          </div>
+          <div class="entrada">
+            <label for="dato-apellido1">Primer apellido</label>
+            <input id="dato-apellido1" name="apellido1" type="text" autocomplete="family-name" autocapitalize="words" required>
+          </div>
+          <div class="entrada">
+            <label for="dato-apellido2">Segundo apellido <span class="opcional">(si tienes)</span></label>
+            <input id="dato-apellido2" name="apellido2" type="text" autocomplete="off" autocapitalize="words">
+          </div>
+          <div class="entrada">
+            <label for="dato-clave">Clave única</label>
+            <input id="dato-clave" name="clave" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" required>
+          </div>
+        </div>
+        <p id="error-datos" class="error-datos" role="alert"></p>
+        <button type="submit" class="boton boton--primario">Continuar</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-carrera">
+      <h2 id="titulo-carrera" class="panel__titulo"><span class="paso" aria-hidden="true">2</span> Tu carrera</h2>
+      <label for="filtro-carrera" class="solo-lector">Elige tu carrera</label>
+      <select id="filtro-carrera" class="select-grande">
+        <option value="">Elige tu carrera…</option>
+      </select>
+    </section>
+
+    <section class="buscador panel" id="buscador" aria-labelledby="titulo-buscador">
+      <h2 id="titulo-buscador" class="panel__titulo"><span class="paso" aria-hidden="true">3</span> Busca tu materia</h2>
+      <p id="aviso-carrera" class="aviso-carrera">Primero elige tu carrera para poder buscar.</p>
+      <form class="buscador__form" role="search" onsubmit="return false">
+        <label for="busqueda" class="buscador__etiqueta">Escribe la materia, el profesor, el grupo o la clave</label>
+        <div class="buscador__caja">
+          <svg class="buscador__icono" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.38A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+          <input type="search" id="busqueda" class="buscador__entrada" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Ej.: diseño mecánico" aria-describedby="aviso-carrera ayuda-busqueda" disabled>
+          <button type="button" class="buscador__limpiar" id="limpiar" hidden aria-label="Borrar búsqueda">×</button>
+        </div>
+        <p id="ayuda-busqueda" class="buscador__ayuda">Sin importar acentos ni mayúsculas. Puedes escribir varias palabras.</p>
+
+        <div class="filtros">
+          <div class="filtro">
+            <label for="filtro-grupo">Grupo</label>
+            <select id="filtro-grupo" disabled>
+              <option value="">Todos</option>
+            </select>
+          </div>
+          <div class="filtro">
+            <label for="filtro-dia">Día de clase</label>
+            <select id="filtro-dia" disabled>
+              <option value="">Todos</option>
+              <option value="L">Lunes</option>
+              <option value="M">Martes</option>
+              <option value="Mi">Miércoles</option>
+              <option value="J">Jueves</option>
+              <option value="V">Viernes</option>
+              <option value="S">Sábado</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <div class="disposicion">
+      <section class="resultados" aria-labelledby="titulo-resultados">
+        <h2 id="titulo-resultados" class="solo-lector">Resultados</h2>
+        <p id="estado" class="resultados__estado" role="status" aria-live="polite"></p>
+
+        <div id="ayuda-inicial" class="ayuda-inicial">
+          <h3>¿Cómo usar esta página?</h3>
+          <ol>
+            <li>Escribe tus datos y elige tu carrera.</li>
+            <li>Busca tu materia (o a tu profesor) y elige la tarjeta con <strong>tu profesor y tu horario</strong>.</li>
+            <li>Pulsa <strong>Inscribirme a esta materia</strong>: el formulario se abre con tus datos y los de la materia ya escritos. Revísalos y envíalo.</li>
+            <li>Si tienes más de un examen, repite el paso 3 con cada materia.</li>
+          </ol>
+        </div>
+
+        <div id="lista" class="lista"></div>
+        <button type="button" id="ver-mas" class="boton boton--secundario ver-mas" hidden>Ver más resultados</button>
+
+        <div id="sin-resultados" class="sin-resultados" hidden>
+          <p><strong>No encontramos esa materia.</strong> Revisa la ortografía o escribe a
+            <a href="mailto:secretaria.escolar@uzm.uaslp.mx">secretaria.escolar@uzm.uaslp.mx</a></p>
+        </div>
+        <p id="error-carga" class="sin-resultados" hidden></p>
+      </section>
+
+      <aside class="fechas" aria-labelledby="titulo-fechas">
+        <h2 id="titulo-fechas" class="fechas__titulo">Fechas clave</h2>
+        <dl class="fechas__lista">
+          <div><dt>Pago</dt><dd>14 al 16 de diciembre</dd></div>
+          <div><dt>Inscripción</dt><dd>14 al 17 de diciembre<br><span class="fechas__nota">Cierra el 17 a las 12:00&nbsp;h</span></dd></div>
+          <div><dt>Exámenes</dt><dd>17 y 18 de diciembre</dd></div>
+        </dl>
+        <ul class="avisos">
+          <li><strong>Llena un formulario por cada examen.</strong></li>
+          <li>Antes de pagar revisa tu Kárdex: si tu calificación es <strong>ER</strong>, <strong>RM</strong> o <strong>LR</strong> no puedes presentar.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p id="pie-datos">Datos del ciclo — · actualizados el —</p>
+    <p>Dudas: <a href="mailto:secretaria.escolar@uzm.uaslp.mx">secretaria.escolar@uzm.uaslp.mx</a></p>
+  </footer>
+
+  <div class="barra-formulario">
+    <a class="boton boton--dorado" id="enlace-general" href="https://u.uaslp.mx/titulosFEPZM" target="_blank" rel="noopener">
+      Ir al formulario de inscripción
+      <span class="solo-lector">(se abre en una pestaña nueva)</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>
+    </a>
+  </div>
+
+  <div id="aviso-copiado" class="aviso-copiado" role="status" aria-live="assertive"></div>
+
+  <noscript><p class="sin-resultados">Esta página necesita JavaScript activado para buscar los grupos.</p></noscript>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
